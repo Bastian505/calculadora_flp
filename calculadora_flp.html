@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalculadoraFLP - Thinking Style</title>
+    <style>
+        :root {
+            --thinking-blue: #0055ff;
+            --thinking-dark: #1a1a1a;
+            --thinking-gray: #f5f7fa;
+            --thinking-border: #e1e4e8;
+            --text-main: #333333;
+            --text-muted: #666666;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--thinking-gray);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 1px solid var(--thinking-border);
+        }
+
+        /* Cabecera Estilo Thinking */
+        .header {
+            padding: 32px;
+            border-bottom: 1px solid var(--thinking-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--thinking-dark);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #eee;
+            padding: 4px;
+            border-radius: 8px;
+            gap: 4px;
+        }
+
+.nav-bar {
+    padding: 0 32px;
+    background: white;
+    display: flex;
+    border-bottom: 1px solid var(--thinking-border);
+}
+
+        .nav-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .nav-btn.active {
+            background: white;
+            color: var(--thinking-blue);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Cuerpo de la App */
+        .content {
+            padding: 32px;
+        }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        select, input {
+            padding: 12px 16px;
+            border: 1px solid var(--thinking-border);
+            border-radius: 8px;
+            font-size: 16px;
+            color: var(--thinking-dark);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--thinking-blue);
+        }
+
+        /* Sección de Resultado Principal */
+        .result-section {
+            background: var(--thinking-gray);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid var(--thinking-border);
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            font-size: 64px;
+            font-weight: 800;
+            color: var(--thinking-blue);
+            line-height: 1;
+        }
+
+        .result-formula {
+            margin-top: 16px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 12px;
+            color: #999;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* Tabla de Metas */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px;
+            background: var(--thinking-gray);
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid var(--thinking-border);
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        .hidden { display: none; }
+
+        @media (max-width: 600px) {
+            .grid-inputs { grid-template-columns: 1fr; }
+        }
+
+        .brand-header {
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--thinking-border);
+}
+
+.logo-placeholder {
+    width: 60px;
+    height: 60px;
+    background: var(--thinking-blue);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: 800;
+    font-size: 24px;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--thinking-dark);
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.brand-text p {
+    margin: 2px 0 0 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+<div class="brand-header">
+    <div class="logo-container">
+<a href="https://thinking.cl/logo.png" target="_blank" class="logo-link">
+    <img src="https://thinking.cl/logo.png" style="width: 60px; height: 60px; border-radius: 12px; object-fit: contain;">
+</a>
+    </div>
+    <div class="brand-text">
+        <h1>Calculadora de Adherencia</h1>
+        <p>Metas Mensuales FLP</p>
+    </div>
+</div>
+
+    <div class="content" id="view-calc">
+        <div class="grid-inputs">
+            <div class="input-group">
+                <label>Rol operativo</label>
+                <select id="rolSelect" onchange="calculate()"></select>
+            </div>
+
+            <div class="input-group">
+                <label>Sistema de turno</label>
+                <select id="turnoSelect" onchange="updateWeeks(); calculate();">
+                    <option value="5x2">5x2</option>
+                    <option value="4x3">4x3</option>
+                    <option value="7x7 M">7x7 M</option>
+                    <option value="7x7 N">7x7 N</option>
+                    <option value="7x7 P">7x7 P</option>
+                    <option value="7x7 Q">7x7 Q</option>
+                    <option value="4x10">4x10</option>
+                    <option value="4x3 M">4x3 M</option>
+                    <option value="4x3 P">4x3 P</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Mes de evaluación</label>
+                <select id="mesSelect" onchange="updateWeeks(); calculate();"></select>
+            </div>
+
+            <div class="input-group">
+                <label>Semana de corte</label>
+                <select id="semanaSelect" onchange="calculate()"></select>
+            </div>
+
+            <div class="input-group">
+                <label>Ausentismos (Días totales)</label>
+                <input type="number" id="ausentismoInput" value="0" min="0" oninput="calculate()">
+            </div>
+        </div>
+
+        <div class="result-section">
+            <div class="result-label">Actividades Esperadas Proporcionales</div>
+            <div class="result-value" id="finalResult">0</div>
+            <div class="result-formula" id="formulaText">Iniciando sistema...</div>
+        </div>
+    </div>
+
+    <div class="content hidden" id="view-metas">
+        <div class="table-container">
+            <table id="metasTable">
+                <thead>
+                    <tr>
+                        <th>Rol</th>
+                        <th>ACN</th>
+                        <th>OVCC</th>
+                        <th>FLC</th>
+                        <th>CTP</th>
+                        <th>OPS</th>
+                        <th>Meta Total</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    let metasData = [];
+    let semanalData = [];
+
+    // Inicialización
+    async function initApp() {
+        try {
+            const [resMetas, resSemanal] = await Promise.all([
+                fetch('metas.json'),
+                fetch('semanal.json')
+            ]);
+            
+            metasData = await resMetas.json();
+            semanalData = await resSemanal.json();
+
+            populateRoles();
+            populateMonths();
+            updateWeeks();
+            renderMetasTable();
+            calculate();
+        } catch (error) {
+            console.error("Error cargando datos:", error);
+            document.getElementById('formulaText').textContent = "Error: JSON no encontrado";
+        }
+    }
+
+    function populateRoles() {
+        const sel = document.getElementById('rolSelect');
+        metasData.forEach(m => {
+            const opt = document.createElement('option');
+            opt.value = m.Total;
+            opt.textContent = m.ROL;
+            sel.appendChild(opt);
+        });
+    }
+
+    function populateMonths() {
+        const sel = document.getElementById('mesSelect');
+        // Extraer meses únicos del JSON semanal
+        const meses = [...new Set(semanalData.map(item => item.Periodo))];
+        meses.forEach(mes => {
+            const opt = document.createElement('option');
+            opt.value = mes;
+            opt.textContent = mes;
+            sel.appendChild(opt);
+        });
+    }
+
+    function updateWeeks() {
+        const mesSeleccionado = document.getElementById('mesSelect').value;
+        const selSemana = document.getElementById('semanaSelect');
+        selSemana.innerHTML = ''; // Limpiar
+
+        // Filtrar solo las semanas del mes seleccionado
+        const semanasFiltradas = semanalData.filter(s => s.Periodo === mesSeleccionado);
+        
+        semanasFiltradas.forEach((s) => {
+            const opt = document.createElement('option');
+            // Guardamos el índice original para encontrarlo en semanalData
+            opt.value = semanalData.indexOf(s);
+            opt.textContent = `Semana ${s.Week}`;
+            selSemana.appendChild(opt);
+        });
+    }
+
+    function calculate() {
+        const metaRol = parseFloat(document.getElementById('rolSelect').value);
+        const turno = document.getElementById('turnoSelect').value;
+        const semanaIdx = document.getElementById('semanaSelect').value;
+        const aus = parseInt(document.getElementById('ausentismoInput').value) || 0;
+
+        if (semanaIdx === "") return;
+
+        const dataSemana = semanalData[semanaIdx];
+        const diasTrabajadosSemana = dataSemana[turno] || 0;
+        
+        // Días totales del mes: buscamos el máximo acumulado en ese mes para ese turno
+        const periodoActual = dataSemana.Periodo;
+        const semanasMes = semanalData.filter(s => s.Periodo === periodoActual);
+        const diasTotalesMes = Math.max(...semanasMes.map(s => s[turno] || 0));
+
+        if (diasTotalesMes === 0) {
+            updateDisplay(0, 0, 0, 0, 0);
+            return;
+        }
+
+        // FÓRMULA: Meta * ((Días Semana - Ausentismos) / Días mes)
+        let numerador = diasTrabajadosSemana - aus;
+        if (numerador < 0) numerador = 0;
+
+        const res = Math.floor(metaRol * (numerador / diasTotalesMes));
+        updateDisplay(res, metaRol, diasTrabajadosSemana, aus, diasTotalesMes);
+    }
+
+    function updateDisplay(val, meta, diasSem, aus, diasMes) {
+        document.getElementById('finalResult').textContent = val;
+        document.getElementById('formulaText').textContent = 
+            `${meta} × ((${diasSem} - ${aus}) / ${diasMes}) = ${val}`;
+    }
+
+    function renderMetasTable() {
+        const tbody = document.querySelector('#metasTable tbody');
+        tbody.innerHTML = '';
+        metasData.forEach(m => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${m.ROL}</td>
+                <td>${m.ACN || 0}</td>
+                <td>${m.OVCC || 0}</td>
+                <td>${m.FLC || 0}</td>
+                <td>${m.CTP || 0}</td>
+                <td>${m.OPS || 0}</td>
+                <td><strong>${m.Total}</strong></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function setView(view) {
+        document.getElementById('view-calc').classList.toggle('hidden', view === 'metas');
+        document.getElementById('view-metas').classList.toggle('hidden', view === 'calc');
+        document.getElementById('btn-calc').classList.toggle('active', view === 'calc');
+        document.getElementById('btn-metas').classList.toggle('active', view === 'metas');
+    }
+
+    initApp();
+</script>
+</body>
+</html>
